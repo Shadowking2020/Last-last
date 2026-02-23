@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Izma ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--bg1:#0f0a12;
+--bg2:#1a0f1f;
+--accent:#ff4da6;
+--text:#f8eaf3;
+--glass:rgba(255,255,255,0.06);
+}
+
+body{
+margin:0;
+font-family:Poppins,sans-serif;
+background:linear-gradient(-45deg,var(--bg1),var(--bg2),#140b18);
+background-size:400% 400%;
+animation:bgMove 15s ease infinite;
+color:var(--text);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.container{
+width:92%;
+max-width:420px;
+text-align:center;
+position:relative;
+}
+
+.hidden{display:none}
+
+svg{
+width:170px;
+margin:auto;
+display:block;
+}
+
+path{
+stroke:var(--accent);
+stroke-width:4;
+fill:none;
+stroke-dasharray:1000;
+stroke-dashoffset:1000;
+animation:draw 4s ease forwards;
+}
+
+@keyframes draw{
+to{stroke-dashoffset:0}
+}
+
+.title{
+font-family:'Great Vibes',cursive;
+font-size:64px;
+margin-top:10px;
+animation:fadeIn 2s forwards;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+button{
+padding:14px 26px;
+border:none;
+border-radius:30px;
+background:var(--accent);
+color:white;
+font-weight:600;
+cursor:pointer;
+margin:10px;
+box-shadow:0 0 25px var(--accent);
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 45px var(--accent);
+}
+
+.counter{
+margin-top:15px;
+font-size:14px;
+opacity:.8;
+}
+
+.float-area{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+pointer-events:none;
+overflow:hidden;
+}
+
+.floating{
+position:absolute;
+color:var(--accent);
+animation:floatUp linear forwards;
+font-weight:600;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:1}
+100%{transform:translateY(-120vh);opacity:0}
+}
+
+.modal{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+height:85%;
+background:var(--glass);
+backdrop-filter:blur(20px);
+border-radius:25px 25px 0 0;
+padding:20px;
+overflow-y:auto;
+transform:translateY(100%);
+transition:.6s;
+}
+
+.modal.show{transform:translateY(0)}
+
+.note-text{
+font-size:15px;
+font-weight:600;
+line-height:1.8;
+white-space:pre-line;
+}
+
+.firework{
+position:fixed;
+width:6px;
+height:6px;
+background:var(--accent);
+border-radius:50%;
+animation:explode 1.5s ease-out forwards;
+}
+
+@keyframes explode{
+to{
+transform:translate(var(--x),var(--y));
+opacity:0;
+}
+}
+
+</style>
+</head>
+<body>
+
+<div class="float-area" id="floatArea"></div>
+
+<div class="container">
+
+<div id="intro">
+<svg viewBox="0 0 200 200">
+<path d="M100 180 
+C 20 120, 20 60, 100 90
+C 180 60, 180 120, 100 180 Z"/>
+</svg>
+<div class="title">I am Sorry Izma</div>
+<div class="counter" id="counter"></div>
+</div>
+
+<div id="question" class="hidden">
+<h2>Hi Izma<br>How are you</h2>
+<button onclick="forgive()">I forgive you</button>
+<button onclick="openNote()">Read My Heart</button>
+</div>
+
+</div>
+
+<div class="modal" id="noteModal">
+<div class="note-text" id="noteText"></div>
+<button onclick="closeNote()">Close</button>
+<button onclick="speak()">Hear It</button>
+</div>
+
+<audio id="bgMusic" loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_8d2e7b6f58.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const startDate = new Date("2025-12-27T05:17:00")
+
+function updateCounter(){
+const now = new Date()
+const diff = now - startDate
+const days = Math.floor(diff/(1000*60*60*24))
+const hours = Math.floor((diff/(1000*60*60))%24)
+const minutes = Math.floor((diff/(1000*60))%60)
+document.getElementById("counter").innerText =
+"Since our story began " + days + " days " + hours + " hours " + minutes + " minutes"
+}
+setInterval(updateCounter,1000)
+updateCounter()
+
+setTimeout(()=>{
+document.getElementById("question").classList.remove("hidden")
+document.getElementById("bgMusic").play()
+startFloating()
+},5000)
+
+function startFloating(){
+setInterval(()=>{
+let span=document.createElement("div")
+span.className="floating"
+span.style.left=Math.random()*100+"%"
+span.style.bottom="-20px"
+span.innerText=["❤️","Izma","Love","Sorry"][Math.floor(Math.random()*4)]
+span.style.animationDuration=(5+Math.random()*5)+"s"
+document.getElementById("floatArea").appendChild(span)
+setTimeout(()=>span.remove(),9000)
+},800)
+}
+
+function forgive(){
+for(let i=0;i<120;i++){
+let f=document.createElement("div")
+f.className="firework"
+f.style.left=window.innerWidth/2+"px"
+f.style.top=window.innerHeight/2+"px"
+f.style.setProperty("--x",(Math.random()*400-200)+"px")
+f.style.setProperty("--y",(Math.random()*400-200)+"px")
+document.body.appendChild(f)
+setTimeout(()=>f.remove(),1500)
+}
+}
+
+function openNote(){
+document.getElementById("noteModal").classList.add("show")
+typeText()
+}
+
+function closeNote(){
+document.getElementById("noteModal").classList.remove("show")
+}
+
+function typeText(){
+let note=`Hey Izma  
+
+I built this little universe for you  
+Because you matter  
+
+I am truly sorry  
+For yesterday  
+For the silence  
+
+I overthink  
+I get quiet  
+But I never stop caring  
+
+Since the day our story began  
+Every moment with you has meant something  
+
+I cannot promise perfection  
+But I promise effort  
+
+Thank you for being here  
+
+Usman`
+
+let i=0
+let area=document.getElementById("noteText")
+area.innerHTML=""
+function typing(){
+if(i<note.length){
+area.innerHTML+=note.charAt(i)
+i++
+setTimeout(typing,20)
+}
+}
+typing()
+}
+
+function speak(){
+let text=document.getElementById("noteText").innerText
+let utter=new SpeechSynthesisUtterance(text)
+utter.rate=0.9
+speechSynthesis.speak(utter)
+}
+
+</script>
+
+</body>
+</html>
